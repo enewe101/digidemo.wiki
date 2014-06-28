@@ -13,5 +13,5 @@ Modularity and reusability is always the way to go.  If you are including some f
 
 Even if you don't think you're widget will be used in other pages, using the widget design pattern keeps the widget modular.  Writing object-oriented code that honours encapsulation using javascript is pretty tough, and the widget design pattern will help prevent a jquery spaghetti mess.
 
-[[ Guidelines for making dynamic page elements as widgets || Widget Guidelines ]]
+[[ Widget Guidelines ]]
  
