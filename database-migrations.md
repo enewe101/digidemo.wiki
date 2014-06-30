@@ -18,7 +18,9 @@ This can easily be handled by keeping a `test_data.sql` dump of the test data, w
     # python manage.py schemamigration digidemo --auto 
     # python manage.py migrate digidemo
 Then you should add some reasonable test data, and dump that to the test file
+    
     # mysqld -u <username> -p<password> --no-create-info --insert-ignore digidemo 
+
 The `--no-create-info` prevents the dump from creating tables (that should be done by south), and the `--insert-ignore` option makes it so that duplicate data is just ignored, so you don't need to empty out your truncate your database tables to avoid a duplicate key error.
 
 # Workflow to migrate to a new db schema
