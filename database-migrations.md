@@ -19,7 +19,7 @@ This can easily be handled by keeping a `test_data.sql` dump of the test data, w
     # python manage.py migrate digidemo
 Then you should add some reasonable test data, and dump that to the test file
     
-    # mysqldump -u <username> -p<password> --no-create-info --replace digidemo 
+    # mysqldump -u <username> -p<password> --no-create-info --replace digidemo > test_data.sql
 
 The `--no-create-info` switch prevents the dump from creating tables (that should be done by south), and the `--replace` option makes it so that when the dump is applied to the database, any existing data with the same primary or unique key gets replaced (rather than triggering a duplicate key error).
 
