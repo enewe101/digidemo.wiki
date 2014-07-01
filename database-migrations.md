@@ -46,7 +46,7 @@ But replace 0004 with the prefix for a migration file representing a database st
 
 to take you back to the very first database state recorded by south.  Then, checkout the other branch, and migrate forward with `# python manage.py migrate digidemo`.  You'll want to run `<proj-root>/data/load.sh` to restore the testing data for that commit.
 
-# Merging 
+## Merging 
 Merging divergent database schemas gets a bit tricky.  Here is what I have had success doing:
 
 1. Save your data using the `mysqldump` command in **General Usage**, except name it something else, say `temp.sql` (you don't need to commit it).
