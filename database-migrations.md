@@ -21,7 +21,7 @@ Then you should add some reasonable test data, and dump that to the test file
     
     # mysqld -u <username> -p<password> --no-create-info --replace digidemo 
 
-The `--no-create-info` prevents the dump from creating tables (that should be done by south), and the `--insert-ignore` option makes it so that duplicate data is just ignored, so you don't need to empty out your truncate your database tables to avoid a duplicate key error.
+The `--no-create-info` switch prevents the dump from creating tables (that should be done by south), and the `--replace` option makes it so that when the dump is applied to the database, any existing data with the same primary or unique key gets replaced (rather than triggering a duplicate key error).
 
 # Workflow to migrate to a new db schema
 In general you should work like this:
