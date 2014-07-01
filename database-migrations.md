@@ -1,6 +1,6 @@
 ## The need to manage database migrations
 
-There is an good post about why database structure needs to be versionned.  Briefly the structure of a database goes together with the code that works with it, so, as when you change to a different version or branch of your codebase, you want your database to migrate with you.
+There is an good post about [why database structure needs to be versionned](http://odetocode.com/blogs/scott/archive/2008/01/30/three-rules-for-database-work.aspx).  Briefly the structure of a database goes together with the code that works with it, so, as when you change to a different version or branch of your codebase, you want your database to migrate with you.
 
 There is an extra reason for having database migrations in django: the models.py file is meant to serve as the authoritative schema for your database, but, the django software doesn't actually observe the incremental changes that you make to models.py, and it does not apply them to your actual database structure.  Another software has to be used to handle this, which is "south".
 
