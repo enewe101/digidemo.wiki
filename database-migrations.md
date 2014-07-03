@@ -29,7 +29,7 @@ If you get your database into a messed up state, and you want to recreate it fro
 Then, issue these two commands:
 
     # python manage.py syncdb
-    # python migrate digidemo
+    # python manage.py migrate digidemo
 
 This is also how you set up your database the very first time after cloning the repo.
 
