@@ -8,6 +8,7 @@ We may well want to play with the affect that upvoting and downvoting content in
 
 When both upvotes and downvotes are allowed, there are a few potential measures
 - excess of upvotes (number of upvotes minus number of downvotes).  This is the most expected thing to look at.
+- number of upvotes (no downvotes considered).  This is currently how stack exchange handles votes on comments.
 - number of upvotes matched with dowvotes.  Said differently, `min(upvotes, downvotes)`. This gives a measure of the controversy
 
 Controversial answers might be important to show because they are difficult for the community to grapple with, but educational for the community.  On the other hand, controversial arguments might reflect a polarized view, which is definitely not helpful to the tone of the community.  We'll have to see.
