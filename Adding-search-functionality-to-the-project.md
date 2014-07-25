@@ -13,7 +13,7 @@ The settings.py has been changed to automatically work with these changes. Hayst
 Following are the changes to be made in setting.py 
 
 INSTALLED_APPS = (
-.
+.<br>
 .
 .
 .
@@ -23,6 +23,14 @@ INSTALLED_APPS = (
        ** 'haystack',**
 )
 
+# Haystack configuration
+
+HAYSTACK_CONNECTIONS = {
+    'default': {
+        'ENGINE': 'haystack.backends.whoosh_backend.WhooshEngine',
+        'PATH': os.path.join(os.path.dirname(__file__), 'whoosh_index'),
+    },
+}
 
 
 
