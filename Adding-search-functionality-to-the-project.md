@@ -20,10 +20,10 @@ INSTALLED_APPS = (<br>
     'django.contrib.staticfiles',<br>
 	'digidemo',<br>
 	'south',<br>
-       ** 'haystack',**<br>
+       **haystack**<br>
 )<br>
 <br>
-# Haystack configuration<br>
+Haystack configuration<br>
 <br>
 HAYSTACK_CONNECTIONS = {<br>
     'default': {<br>
