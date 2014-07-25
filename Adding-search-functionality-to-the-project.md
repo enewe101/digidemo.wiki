@@ -12,25 +12,25 @@ The settings.py has been changed to automatically work with these changes. Hayst
 
 Following are the changes to be made in setting.py 
 
-INSTALLED_APPS = (
+INSTALLED_APPS = (<br>
 .<br>
-.
-.
-.
-    'django.contrib.staticfiles',
-	'digidemo',
-	'south',
-       ** 'haystack',**
-)
-
-# Haystack configuration
-
-HAYSTACK_CONNECTIONS = {
-    'default': {
-        'ENGINE': 'haystack.backends.whoosh_backend.WhooshEngine',
-        'PATH': os.path.join(os.path.dirname(__file__), 'whoosh_index'),
-    },
-}
+.<br>
+.<br>
+.<br>
+    'django.contrib.staticfiles',<br>
+	'digidemo',<br>
+	'south',<br>
+       ** 'haystack',**<br>
+)<br>
+<br>
+# Haystack configuration<br>
+<br>
+HAYSTACK_CONNECTIONS = {<br>
+    'default': {<br>
+        'ENGINE': 'haystack.backends.whoosh_backend.WhooshEngine',<br>
+        'PATH': os.path.join(os.path.dirname(__file__), 'whoosh_index'),<br>
+    },<br>
+}<br>
 
 
 
