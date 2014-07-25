@@ -11,31 +11,30 @@ In order to get the Haystack and Whoosh working following are the packages which
 The settings.py has been changed to automatically work with these changes. Haystack is added to the installed packages and configuration is as specified. 
 
 Following are the changes to be made in setting.py 
+```
+# add haystack to installed apps
+INSTALLED_APPS = (
+.
+.
+.
+.
+    'django.contrib.staticfiles',
+    'digidemo',
+    'haystack'  # <--
+)
 
-INSTALLED_APPS = (<br>
-.<br>
-.<br>
-.<br>
-.<br>
-    'django.contrib.staticfiles',<br>
-	'digidemo',<br>
-	'south',<br>
-       **'haystack'**<br>
-)<br>
-<br>
-Haystack configuration<br>
-_Add anywhere in settings file_ <br>
-**import os**<br>
-HAYSTACK_CONNECTIONS = {<br>
-    'default': {<br>
-        'ENGINE': 'haystack.backends.whoosh_backend.WhooshEngine',<br>
-        'PATH': os.path.join(os.path.dirname(__file__), 'whoosh_index'),<br>
-    },<br>
-}<br>
+# Provide haystack connection configuration
+# (Add anywhere in settings file)
+import os
+HAYSTACK_CONNECTIONS = {
+    'default': {
+        'ENGINE': 'haystack.backends.whoosh_backend.WhooshEngine',
+        'PATH': os.path.join(os.path.dirname(__file__), 'whoosh_index'),
+    },
+}
+```
 
-
-
-The search_indexes.py contains all the model fields which are needed for searching. This document can be altered to control. which fields are actually searched (One primary field with document==True, so that the searcher can index based on objects -- In reality does not really matter which field it is, but it is absolutely mandatory that one field has this). Since we are using another textFile for helping the indexer. We use the use_template == true. 
+The search_indexes.py contains all the model fields which are needed for searching. This document can be altered to control which fields are actually searched (One primary field with document==True, so that the searcher can index based on objects -- In reality does not really matter which field it is, but it is absolutely mandatory that one field has this). Since we are using another textFile for helping the indexer. We use the use_template == true. 
 
 The template file is located at templates\search\indexes\digidemo\proposal_text.txt . 
 The search\indexes\_app-name_ is default as required by the engine. The template file contains the fields which need to be indexed. Excludes the fields in the template file but still included in search_indexes.py, still removes the field from search. The final fields in the template file are the fields which are used for indexing. 
