@@ -4,7 +4,8 @@ In order to get the Haystack and Whoosh working following are the packages which
 
 **pip install django-haystack==2.0.0**
 
-**pip install whoosh==2.4 **
+**pip install whoosh==2.4**
+
 (The reason for using 2.4 currently is since Whoosh is being developed continously, the last stable release is 2.4. Using the latest package throws an error of "SpellChecker" as of 24 July 2014)
 
 The settings.py has been changed to automatically work with these changes. Haystack is added to the installed packages and configuration is as specified. 
@@ -16,7 +17,7 @@ The search\indexes\_app-name_ is default as required by the engine. The template
 
 **python manage.py rebuild_index**
 
-**python manage.py update_index  **
+**python manage.py update_index**
 
 The rebuild index builds the index for the first time based on the model structure in search_indexes.py. 
 The update_index creates the indices according to each change. The update_index has to be run each time the database gets changed, or at suitable time intervals. 
