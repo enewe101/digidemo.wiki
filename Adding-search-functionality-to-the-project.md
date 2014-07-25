@@ -20,11 +20,12 @@ INSTALLED_APPS = (<br>
     'django.contrib.staticfiles',<br>
 	'digidemo',<br>
 	'south',<br>
-       **haystack**<br>
+       **'haystack'**<br>
 )<br>
 <br>
 Haystack configuration<br>
-<br>
+_Add anywhere in settings file_ <br>
+**import os**<br>
 HAYSTACK_CONNECTIONS = {<br>
     'default': {<br>
         'ENGINE': 'haystack.backends.whoosh_backend.WhooshEngine',<br>
