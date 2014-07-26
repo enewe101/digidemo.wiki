@@ -1,3 +1,5 @@
+***For the time being, we are no longer using migrations.  This is being kept for the day when we adopt a migration platform again, as a reminder of some of the issues we ran into.***
+
 ## The need to manage database migrations
 
 There is an good post about [why database structure needs to be versionned](http://odetocode.com/blogs/scott/archive/2008/01/30/three-rules-for-database-work.aspx).  Briefly the structure of a database goes together with the code that works with it, so, when rolling back to an old commit, or checking out a different branch, you want the database to migrate with the code.
