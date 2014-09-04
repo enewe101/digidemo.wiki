@@ -16,7 +16,7 @@ It's common to test forms because most user interaction is mediated by forms.  S
 
 The SeleniumFormTest predifines some of these boilerplate tests, allowing you to concisely specify only the form data and expected effects.  It also provides some convinience functions that are helpful even when running tests of functionality that is specific to a given form.
 
-*** Warning: this topic is out-of-date from this point on... :( ***
+# Warning: this topic is out-of-date from this point on...
 ## Making a minimal SeleniumFormTest ##
 Let's say you have a AppointmentForm that you want to test.  You begin by subclassing SeleniumFormTest:
 ```
