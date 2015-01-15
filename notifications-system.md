@@ -10,6 +10,13 @@ Whenever a user visits a page on the website, the notifications table is checked
 
 Depending on the users email preferences (which we'll discuss in a second), notifications might trigger email.  Emailing of notifications is handled by yet another continuously running process, which looks for `Notifications` that have both `was_seen=False` and `was_emailed=False`.  If these conditions are met, and if the user's preferences allow it, an email might be sent.  One more condition applies, which is that the oldest notification satisfying the previous conditions should be at least 18hrs old.  This gives enough time for the user to come back and check for notifications themselves, and also increases the likelihood that multiple notifications can be grouped together into one email.  Both of these contribute to reducing the amount of email, and sending emails that have more usefulness.  
 
+#### User email preferences ####
+As mentioned, a notification can trigger email to be sent to a user, but this depends on the user's email preferences. New to the user page are the following settings:
+ - Send me important community updates
+ - Let me know when people respond to my questions and discussions
+ - Let me know when people sign my petitions
+ - Let me know when there is activity on issues that I'm subscribed to
+
 ### Objects related to notifications ###
 #### Publication ####
  - **`source_user`** - The user that caused the event which will lead to notifications.
