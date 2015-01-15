@@ -1,4 +1,3 @@
-# Notifications #
 #### What is a notification for? ####
 Certain events in the digidemo web-app can trigger user notifications.  For example, a user that has posted a question will get a notification when another user answers that question, or comments on the question.
 
@@ -35,4 +34,4 @@ Depending on the users email preferences (which we'll discuss in a second), noti
  - **`subscription_id`** - subscription id of the content to which the user is subscribed (identifies an Issue, Question, etc...)
 
 #### SubscriptionId ####
- - **`subscription_id`** - globally unique susbcription_id.  This is used both to ensure subscription_id's that are handed out to subscribable objects (Issues, Questions, etc.) are unique, and because this allows subscribers to be linked to subscribable objects via proper ForeignKey relationships, even though the subscribable objects are of many different types.
+ - **`subscription_id`** - table of unique susbcription_ids.  This is used both to ensure subscription_id's that are handed out to subscribable objects (Issues, Questions, etc.) are globally unique (not just unique for the particular kind of subscribable object), and because this allows subscribers to be linked to subscribable objects via proper ForeignKey relationships, even though the subscribable objects are of many different types.
