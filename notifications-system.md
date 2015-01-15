@@ -11,6 +11,28 @@ Whenever a user visits a page on the website, the notifications table is checked
 
 Depending on the users email preferences (which we'll discuss in a second), notifications might trigger email.  Emailing of notifications is handled by yet another continuously running process, which looks for `Notifications` that have both `was_seen=False` and `was_emailed=False`.  If these conditions are met, and if the user's preferences allow it, an email might be sent.  One more condition applies, which is that the oldest notification satisfying the previous conditions should be at least 18hrs old.  This gives enough time for the user to come back and check for notifications themselves, and also increases the likelihood that multiple notifications can be grouped together into one email.  Both of these contribute to reducing the amount of email, and sending emails that have more usefulness.  
 
+### Objects related to notifications ###
+#### Publication ####
+ - **`source_user`** - The user that caused the event which will lead to notifications.
+ - **`subscription_id`** - The subscription id for the object (Proposal, Letter, etc), the subscribers of which will get notifications.
+ - **`event_type`** - The kind of event triggering notification (editing an issue, posting a question, answer discussion, reply, or comment, starting a new petitition, or system-initiated notifications)
+ - **`was_posted`** - Whether the publication has been posted (turned into user notifications).  Initially `False`.
+ - **`event_data`** - A field that can contain some event-specific text, e.g. the beginning of the comment that was posted.
+ - **`link_back`** - A url that links back to the page where the event occurred.
 
+#### Notification ####
+ - **`source_user`** - The user that caused the event which will lead to notifications.
+ - **`target_user`** - The user that will be notified.
+ - **`event_type`** - The kind of event triggering notification (editing an issue, posting a question, answer discussion, reply, or comment, starting a new petitition, or system-initiated notifications)
+ - **`event_data`** - A field that can contain some event-specific text, e.g. the beginning of the comment that was posted.
+ - **`link_back`** - A url that links back to the page where the event occurred.
+ - **`was_seen`** - Whether the user has seen the notification yet.
+ - **`was_emailed`** - Whether an email was sent about this notification.
 
-This process
+#### Subscription ####
+ - **`user_id`** - The subscriber
+ - **`reason`** - How they became a subscriber (e.g. because they are the author of a question, or because they commented on the question, or because they actively chose to subscribe).
+ - **`subscription_id`** - subscription id of the content to which the user is subscribed (identifies an Issue, Question, etc...)
+
+#### SubscriptionId ####
+ - **`subscription_id`** - globally unique susbcription_id.  This is used both to ensure subscription_id's that are handed out to subscribable objects (Issues, Questions, etc.) are unique, and because this allows subscribers to be linked to subscribable objects via proper ForeignKey relationships, even though the subscribable objects are of many different types.
