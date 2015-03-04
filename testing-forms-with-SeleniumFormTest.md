@@ -33,7 +33,7 @@ Every test case that inherits from `SeleniumTestCase` has an instance of the Sel
     my_url = self.live_server_url + reverse('name_of_view')
     self.driver.get(my_url)
 
-Let's dissect that.  First, the attribute `self.live_server_url` provides the correct domain for the *test* server (`http://localhost:8081` -- note that that is different from the development server).  Then, this is added to whatever is returned by `reverse('name_of_view')`.  The `reverse` function is a way to get the url for a particular view, based on the *name* of that view as specified in `urls.py`.  You can read more about that in [the docs](https://docs.djangoproject.com/en/1.7/ref/urlresolvers/).  If the url entry [has a keyword argument](https://docs.djangoproject.com/en/1.7/topics/http/urls/#named-groups), then you'll need to pass that to reverse too.  Since this is so common, you can use this shortcut:
+Let's dissect that.  First, the attribute `self.live_server_url` provides the correct domain for the *test* server (`http://localhost:8081` -- note that that is different from the development server).  Then, this is added to whatever is returned by `reverse('name_of_view')`.  The `reverse` function is a way to get the url for a particular view, based on the *name* of that view as specified in `urls.py`.  You can read more about `reverse` in [the docs](https://docs.djangoproject.com/en/1.7/ref/urlresolvers/).  If the url entry [has a keyword argument](https://docs.djangoproject.com/en/1.7/topics/http/urls/#named-groups), then you'll need to pass that to reverse too.  Since this is so common, you can use this shortcut:
 
     self.go(reverse('name_of_vew'))
 
