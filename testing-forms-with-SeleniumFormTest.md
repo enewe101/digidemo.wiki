@@ -8,7 +8,7 @@ Some of the classes inside `test.py` are not actual tests, but are base classes 
 
     class MyNewTest(SeleniumTestCase):
 
-        def test_my_form(self):
+        def test_basic_arithmatic(self):
             a = 1
             b = 2
             self.assertEqual(a+b, 3)
@@ -29,7 +29,7 @@ Within the test class, there's a method.  Notice that the name of the method sta
 
 Obviously the test is not doing anything very interesting.  To interact with the app, we'll need to be able to control a browser, and simulate user behavior, which is possible using Selenium.
 
-# Navigating with Selenium #
+## Navigating with Selenium ##
 Every test case that inherits from `SeleniumTestCase` has an instance of the Selenium Firefox webdriver, which can be accessed within a test function as `self.driver`.  To open a browser and navigate to a particular page, you do the following:
 
     my_url = self.live_server_url + reverse('name_of_view')
@@ -54,7 +54,7 @@ You could then inspect its text, or simulate the user clicking it:
 
 There's tons of ways of getting elements, inspecting their attributes, and simulating user behaviors.  Check out the [various methods available on WebElement](http://selenium-python.readthedocs.org/api.html#module-selenium.webdriver.remote.webelement).  Everything listed there are things that can be called on a web element, just like `click()` in `some_div.click()`.
 
-# Filling out forms #
+## Filling out forms ##
 Very frequently you'll need to simulate a user filling out a form.  You can get each form element, and type stuff into it by doing `self.find('id_of_form_element').send_keys('stuff to put in form')`.  But since that's so common, there's two shortcuts.  First, you can do the above by the somewhat shorter `self.put('id_of_form_element', 'stuff to put in form')`.  Usually, there's several text inputs you need to fill out in a form, so you can use this shortcut:
 
     self.puts({
@@ -65,19 +65,19 @@ Very frequently you'll need to simulate a user filling out a form.  You can get 
 
 And then, you can use the shortcut to click the submit button, using its id: `self.click('id_of_submit_button')`.
 
-# Loging in #
+## Loging in ##
 Many tests require a user to be logged in.  Since that is such a common need, there's a shortcut for that too:
 
     self.login('username', 'password')
 
 Of course, the user has to actually exist in the database.  Currently, the test fixture contains only three users:  `regularuser`, `superuser`, and `notvalidateduser`.  Their passwords are the same as their names.  But, you don't need to know that, because to login as any of these, you can just use the shortcut `self.login_regularuser()` (and similarly for the other users).  The regularuser is, well, a *regular user*.  superuser has two special statuses: it has `is_staff==True` and `is_superuser==True`, which for most tests, doesn't actually matter.  The notvalidateduser is a user that has registered but has not validated its email.  It exists in order to test the email validation system.
 
-# Testing conditions #
+## Testing conditions ##
 So far, we know how to navigate to a page, get and inspect elements, and fill out forms.  Although this does some neat stuff, it doesn't actually *test* anything.
 
 Tests use functions that start with 'assert'.  The simplest is `self.assertTrue(condition)`.  Here, if `condition` is `True`, then execution will continue.  If `condition` is `False`, then the test will be abandonned at this moment, and, after running all of the tests, it will be reported as an error.  There's lots of different assertions.  Some common ones are `self.assertFalse(condition)`, `self.assertEqual(thing_a, thing_b)`, which work as you'd expect.  In some cases you'll find you need something a bit more special.  Have a quick read through the [available assertions](https://docs.python.org/2/library/unittest.html#assert-methods) to see what's there.  You should know that there's a special way to assert that two lists-like objects contain the same elements (with or without regard to their order).  Another important one to know about is that you can assert that a certain error is raised.
 
-# The test fixture #
+## The test fixture ##
 When you run tests, certain data is loaded into the test database and is available in the app, from what is called a fixture.  A fixture is basically a snapshot of data.  Our test fixture includes some users, some issues, some questions, etc.  Every time a new test method is run, the database reverts to the state specified by the fixture, so you can be sure that any changes you make to data (like creating a new user or a new letter) will have no effect on other tests.  Of course, the changes do persist within a given test method.
 
 At some point, you may find that you need to add data to the fixture to support certain tests.  Generally, the easiest way to do that is to modify the database that's behind the app on the development server, adding whatever you need to it, and then dumping that data into a fixture.  If you've added some objects to the database, you can create a new fixture by going to `~/src` and running `./write_fixture.py`.  Next time you run the tests, the objects you created will be there.
