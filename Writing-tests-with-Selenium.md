@@ -47,12 +47,12 @@ Again, since this is so common, there's a shortcut:
 
     some_div = self.find('some_div_i_want')
 
-You could then inspect its text, or simulate the user clicking it:
+Once you have assigned that element to a variable, you can inspect its text, or simulate the user clicking it:
 
-    some_div.click()
     print some_div.text
+    some_div.click()
 
-There's tons of ways of getting elements, inspecting their attributes, and simulating user behaviors.  Check out the [various methods available on WebElement](http://selenium-python.readthedocs.org/api.html#module-selenium.webdriver.remote.webelement).  Everything listed there are things that can be called on a web element, just like `click()` in `some_div.click()`.
+Of course, to get an element this way, you need to know its html id.  Usually the easiest way to find that is to open the app in your browser, navigate to the page in question, and right click the element, and choose `Inspect Element`.  You can do that in FireFox anyway, and something similar in Chrome.  You'll then be able to see the html for that particular element, from which you can read the element's id.  Of course, not all elements have an id, so in some cases you'll need to use another method to get the element, or else put an id on the element by editing the template for that page. There's tons of ways of getting elements, inspecting their attributes, and simulating user behaviors.  Check out the [various methods available on WebElement](http://selenium-python.readthedocs.org/api.html#module-selenium.webdriver.remote.webelement).  Everything listed there are things that can be called on a web element, just like `click()` in `some_div.click()`.
 
 ## Filling out forms ##
 Very frequently you'll need to simulate a user filling out a form.  You can get each form element, and type stuff into it by doing `self.find('id_of_form_element').send_keys('stuff to put in form')`.  But since that's so common, there's two shortcuts.  First, you can do the above by the somewhat shorter `self.put('id_of_form_element', 'stuff to put in form')`.  Usually, there's several text inputs you need to fill out in a form, so you can use this shortcut:
