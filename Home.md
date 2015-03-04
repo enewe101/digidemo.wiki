@@ -4,5 +4,5 @@ Welcome to the digidemo wiki!
 - [[ creating new pages ]]
 - [[ voting on comments ]]
 - [[ adding search functionality to the project ]]
-- [[ testing forms with SeleniumFormTest ]]
+- [[ Writing tests with Selenium ]]
 - [[ notifications system ]] 
