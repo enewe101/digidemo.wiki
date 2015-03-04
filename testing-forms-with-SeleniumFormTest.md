@@ -37,7 +37,7 @@ Let's dissect that.  First, the attribute `self.live_server_url` provides the co
 
     self.go(reverse('name_of_vew'))
 
-Once the browser navigates to the desired page.  You can get elements on the page and inspect them programatically.  For example, suppose that there was a `div` in the html of the page which had the id `some_div_i_want`.  You can get ahold of that div by doing
+You can then get elements on the page and inspect them programatically.  For example, suppose that there was a `div` in the html of the page which had the id `some_div_i_want`.  You can get ahold of that div by doing
 
     some_div = self.driver.find_element_by_id('some_div_i_want')
 
