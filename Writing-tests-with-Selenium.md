@@ -13,7 +13,7 @@ Some of the classes inside `test.py` are not actual tests, but are base classes 
             b = 2
             self.assertEqual(a+b, 3)
 
-Within the test class, there's a method.  Notice that the name of the method starts with `test_`.  That means that when the test runner is started, it will see that method and run it.  This test will of course pass.  The assertion statement `self.assertEqual(a+b, 3)` is a way to ensure that a condition is met; if it weren't met, the test would fail, and a description of where the failure occurred would be given after all other tests had been run.  To run all tests in `test.py` you go to `~/src` and do `python manage.py test`.  If you just wanted to run the tests in your new class, you could do `python manage.py digidemo.test.MyNewTest`.  If you did that, you'd see something like this:
+Within the test class, there's a method.  Notice that the name of the method starts with `test_`.  That means that when the test runner is started, it will see that method and run it.  This test will of course pass.  The assertion statement `self.assertEqual(a+b, 3)` is a way to ensure that a condition is met; if it weren't met, the test would fail, and a description of where the failure occurred would be given after all other tests had been run.  To run all tests in `test.py` you go to `~/src` and do `python test.py`.  If you just wanted to run the tests in your new class, you could do `python test.py digidemo.test:MyNewTest` (notice the use of a colon instead of a dot between `test` and `MyNewTest`).  If you did that, you'd see something like this:
 
     you$ python manage.py test digidemo.test.MyNewTest.test_my_form
     Creating test database for alias 'default'...
